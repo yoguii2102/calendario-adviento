@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0d2440">
+<title>Nuestro diciembre juntos ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Luces navideñas decorativas arriba -->
+  <div class="luces" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Copos de nieve decorativos -->
+  <div class="copos" id="copos" aria-hidden="true"></div>
+
+  <div class="arbol-decorativo" aria-hidden="true">
+    <img src="imagenes/arbol.png" alt="">
+  </div>
+
+  <header class="cabecera">
+    <p class="adorno-superior">✦ ✧ ✦</p>
+    <h1 class="titulo">Nuestro diciembre juntos <span class="corazon-titulo">❤️</span></h1>
+    <p class="dedicatoria">
+      Para ti, mi amor: 24 pequeñas puertas, 24 razones para quererte un poquito más
+      cada día, hasta llegar juntos a la Nochebuena.
+    </p>
+
+    <div class="cuenta-atras" id="cuenta-atras">
+      <div class="unidad-tiempo">
+        <span class="numero" id="ca-dias">00</span>
+        <span class="etiqueta">días</span>
+      </div>
+      <div class="unidad-tiempo">
+        <span class="numero" id="ca-horas">00</span>
+        <span class="etiqueta">horas</span>
+      </div>
+      <div class="unidad-tiempo">
+        <span class="numero" id="ca-min">00</span>
+        <span class="etiqueta">min</span>
+      </div>
+      <div class="unidad-tiempo">
+        <span class="numero" id="ca-seg">00</span>
+        <span class="etiqueta">seg</span>
+      </div>
+    </div>
+    <p class="cuenta-atras-texto" id="cuenta-atras-texto">para que estemos juntos en Navidad</p>
+
+    <div class="progreso">
+      <div class="progreso-barra"><span id="progreso-barra-relleno"></span></div>
+      <p class="progreso-texto" id="progreso-texto" aria-live="polite">0 de 24 puertas abiertas</p>
+    </div>
+
+  </header>
+
+  <main class="calendario" id="calendario">
+      <!-- Las 24 casillas se generan dinámicamente desde script.js,
+           pero dejamos la estructura de ejemplo comentada por si
+           se prefiere maquetar a mano:
+
+            <button type="button" class="casilla" data-dia="1">
+              <span class="casilla-numero">1</span>
+            </button>
+      -->
+  </main>
+
+  <footer class="pie">
+    <p>Hecho con todo mi amor, para ti ❤️</p>
+  </footer>
+
+  <!-- Modal / ventana de sorpresa del día -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-caja" id="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">✕</button>
+      <div class="modal-corazones-deco" aria-hidden="true">💖 ✨ 💖</div>
+      <h2 class="modal-titulo" id="modal-titulo">Día X</h2>
+      <div class="modal-foto-contenedor">
+        <img id="modal-foto" class="modal-foto" src="" alt="Nuestro recuerdo">
+        <iframe id="modal-video" class="modal-video" title="Video del día" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
+        <button class="carrusel-flecha carrusel-anterior" id="carrusel-anterior" type="button" aria-label="Recuerdo anterior" hidden>‹</button>
+        <button class="carrusel-flecha carrusel-siguiente" id="carrusel-siguiente" type="button" aria-label="Recuerdo siguiente" hidden>›</button>
+        <span class="carrusel-contador" id="carrusel-contador" hidden></span>
+      </div>
+      <div class="carrusel-puntos" id="carrusel-puntos" aria-label="Elegir recuerdo" hidden></div>
+      <button class="btn-cancion" id="btn-cancion" type="button" hidden>♪ escuchar canción</button>
+      <p class="modal-mensaje" id="modal-mensaje"></p>
+      <p class="modal-nota-cancion" id="modal-nota-cancion" hidden></p>
+      <p class="modal-te-amo">TE AMO INFINITOS</p>
+      <button class="btn-volver" id="btn-volver">Volver al calendario ❤️</button>
+    </div>
+  </div>
+
+  <!-- Modal de día bloqueado -->
+  <div class="modal-overlay" id="modal-bloqueado-overlay">
+    <div class="modal-caja modal-caja-bloqueado" role="dialog" aria-modal="true" aria-labelledby="modal-bloqueado-texto">
+      <p class="candado-grande">🔒</p>
+      <p class="modal-bloqueado-texto" id="modal-bloqueado-texto">
+        Todavía no es el momento de descubrir esta sorpresa, mi amor. ❤️
+      </p>
+      <button class="btn-volver" id="btn-volver-bloqueado">Esperaré con ilusión</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
